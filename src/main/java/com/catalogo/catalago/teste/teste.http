@@ -1,0 +1,12 @@
+### Criar Usuário
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Bruce Wayne",
+  "email": "bruce@wayne.com",
+  "senha": "123"
+}
+
+### Listar Usuários
+GET http://localhost:8080/api/usuarios
