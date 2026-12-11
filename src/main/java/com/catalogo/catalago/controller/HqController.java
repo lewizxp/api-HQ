@@ -32,4 +32,6 @@ public class HqController {
     public ResponseEntity<Hq> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(hqService.buscarPorId(id));
     }
+
+
 }

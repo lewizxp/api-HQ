@@ -27,4 +27,14 @@ public class UsuarioController {
     public ResponseEntity<List<Usuario>> listarTodos() {
         return ResponseEntity.ok(usuarioService.listarTodos());
     }
+    @PutMapping("/{id}")
+    public RespondeEntity<Usuario>atualizar(PathVariable Long id){
+        return ResponseEntity.ok(usuarioService.atualizar(id,usuario));
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<void>deletar(@PathVariable Long id){
+        usuarioService.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }
