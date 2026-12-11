@@ -1,4 +1,4 @@
-### Criar Usuário
+### 1. Criar Usuário (Execute este PRIMEIRO)
 POST http://localhost:8080/api/usuarios
 Content-Type: application/json
 
@@ -8,5 +8,23 @@ Content-Type: application/json
   "senha": "123"
 }
 
-### Listar Usuários
+### 2. Listar Usuários
 GET http://localhost:8080/api/usuarios
+
+### 3. Criar HQ
+POST http://localhost:8080/api/hqs
+Content-Type: application/json
+
+{
+  "titulo": "Batman: Ano Um",
+  "editora": "DC Comics",
+  "roterista": "Frank Miller",
+  "edicao": 1,
+  "anoLancamento": 1987,
+  "usuario": {
+    "id": 1
+  }
+}
+
+### 4. Listar HQs
+GET http://localhost:8080/api/hqs
