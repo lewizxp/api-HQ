@@ -28,3 +28,51 @@ Content-Type: application/json
 
 ### 4. Listar HQs
 GET http://localhost:8080/api/hqs
+
+
+### 5. Buscar HQ por ID (Deve retornar 200 OK)
+GET http://localhost:8080/api/hqs/1
+
+### 6. PUT - Atualização Completa da HQ 1 (Deve retornar 200 OK)
+PUT http://localhost:8080/api/hqs/1
+Content-Type: application/json
+
+{
+  "titulo": "Batman: O Cavaleiro das Trevas",
+  "editora": "DC Comics",
+  "roterista": "Frank Miller",
+  "edicao": 1,
+  "anoLancamento": 1986,
+  "usuario": {
+    "id": 1
+  }
+}
+
+### 7. PATCH - Atualização Parcial (Muda só o ano, preserva o resto - 200 OK)
+PATCH http://localhost:8080/api/hqs/1
+Content-Type: application/json
+
+{
+  "anoLancamento": 1988
+}
+
+### 8. Teste de Erro / Regra de Negócio (Ano inválido < 1938 - Deve retornar 400 Bad Request)
+POST http://localhost:8080/api/hqs
+Content-Type: application/json
+
+{
+  "titulo": "HQ Inválida",
+  "editora": "DC Comics",
+  "roterista": "Teste",
+  "edicao": 1,
+  "anoLancamento": 1900,
+  "usuario": {
+    "id": 1
+  }
+}
+
+### 9. DELETE - Excluir HQ 1 (Deve retornar 204 No Content)
+DELETE http://localhost:8080/api/hqs/1
+
+### 10. Conferir Exclusão (Deve retornar 404 Not Found)
+GET http://localhost:8080/api/hqs/1

@@ -32,6 +32,22 @@ public class HqController {
     public ResponseEntity<Hq> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(hqService.buscarPorId(id));
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<Hq> atualizarCompleto(@PathVariable Long id, @Valid @RequestBody Hq hq) {
+        return ResponseEntity.ok(hqService.atualizarCompleto(id, hq));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Hq> atualizarParcial(@PathVariable Long id, @RequestBody Hq hq) {
+        return ResponseEntity.ok(hqService.atualizarParcial(id, hq));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        hqService.deletar(id);
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 }
