@@ -30,13 +30,19 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // Libera a página do Swagger e o JSON da documentação
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        // Qualquer usuário autenticado (USER ou ADMIN) pode consultar (GET)
+
+                        .requestMatchers(
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/swagger-resources/**",
+                                "/webjars/**"
+                        ).permitAll()
+
                         .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
-                        // USER e ADMIN podem cadastrar novas HQs (POST)
+
                         .requestMatchers(HttpMethod.POST, "/api/hqs/**").hasAnyRole("USER", "ADMIN")
-                        // Apenas ADMIN pode editar (PUT/PATCH), apagar (DELETE) ou gerenciar usuários
+
                         .requestMatchers(HttpMethod.PUT, "/api/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/**").hasRole("ADMIN")
